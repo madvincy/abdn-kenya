@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 38% 97%;
+    --foreground: 246 52% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 246 52% 14%;
+    --primary: 246 78% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 32% 93%;
+    --secondary-foreground: 246 52% 14%;
+    --muted: 228 32% 93%;
+    --muted-foreground: 240 12% 38%;
+    --accent: 354 100% 96%;
+    --accent-foreground: 354 70% 36%;
+    --destructive: 354 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 232 24% 86%;
+    --input: 232 24% 80%;
+    --ring: 246 78% 40%;
+    --radius: 0.75rem;
+
+    --ink: 246 78% 14%;
+    --blood: 354 70% 49%;
+    --plasma: 354 100% 96%;
+    --mpesa: 150 100% 24%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  section[id] { scroll-margin-top: 4.5rem; }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background: hsl(var(--blood) / 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
